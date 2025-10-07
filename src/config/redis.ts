@@ -1,0 +1,1 @@
+export const REDIS_URI_CONNECTION = process.env.REDIS_URI || "redis://:15995123@localhost:6379";

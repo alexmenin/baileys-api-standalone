@@ -1,0 +1,242 @@
+{
+  "templateButtons": {
+    "url": "POST /message/template-buttons",
+    "exemplo": {
+      "instanceId": 1,
+      "to": "5516999999999",
+      "text": "Bem-vindo à Itsukichann Store! Como podemos ajudá-lo hoje?",
+      "footer": "Escolha uma das opções abaixo",
+      "templateButtons": [
+        {
+          "index": 1,
+          "urlButton": {
+            "displayText": "Ver Catálogo",
+            "url": "https://itsukichann.dev/catalogo"
+          }
+        },
+        {
+          "index": 2,
+          "callButton": {
+            "displayText": "Ligar Agora",
+            "phoneNumber": "5516992578488"
+          }
+        },
+        {
+          "index": 3,
+          "quickReplyButton": {
+            "displayText": "Falar com Atendente",
+            "id": "atendimento_humano"
+          }
+        }
+      ]
+    }
+  },
+  "buttonsMessage": {
+    "url": "POST /message/buttons-message",
+    "exemplo": {
+      "instanceId": 1,
+      "to": "5516999999999",
+      "text": "This is a button message!",
+      "caption": "caption",
+      "footer": "Hello World!",
+      "buttons": [
+        {
+          "buttonId": "Id1",
+          "buttonText": {
+            "displayText": "Button 1"
+          }
+        },
+        {
+          "buttonId": "Id2",
+          "buttonText": {
+            "displayText": "Button 2"
+          }
+        },
+        {
+          "buttonId": "Id3",
+          "buttonText": {
+            "displayText": "Button 3"
+          }
+        }
+      ]
+    }
+  },
+  "buttonList": {
+    "url": "POST /message/button-list",
+    "exemplo": {
+      "instanceId": 1,
+      "to": "5516999999999",
+      "text": "This is a list!",
+      "footer": "Hello World!",
+      "title": "Amazing boldfaced list title",
+      "buttonText": "Required, text on the button to view the list",
+      "sections": [
+        {
+          "title": "Section 1",
+          "rows": [
+            {
+              "title": "Option 1",
+              "rowId": "option1"
+            },
+            {
+              "title": "Option 2",
+              "rowId": "option2",
+              "description": "This is a description"
+            }
+          ]
+        },
+        {
+          "title": "Section 2",
+          "rows": [
+            {
+              "title": "Option 3",
+              "rowId": "option3"
+            },
+            {
+              "title": "Option 4",
+              "rowId": "option4",
+              "description": "This is a description V2"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "productList": {
+    "url": "POST /message/product-list",
+    "exemplo": {
+      "instanceId": 1,
+      "to": "5516999999999",
+      "text": "This is a list!",
+      "footer": "Hello World!",
+      "title": "Amazing boldfaced list title",
+      "buttonText": "Required, text on the button to view the list",
+      "productList": [
+        {
+          "title": "This is a title",
+          "products": [
+            {
+              "productId": "1234"
+            },
+            {
+              "productId": "5678"
+            }
+          ]
+        }
+      ],
+      "businessOwnerJid": "628xxx@s.whatsapp.net",
+      "thumbnail": "https://example.jpg"
+    }
+  },
+  "cardsButtons": {
+    "url": "POST /message/cards-buttons",
+    "exemplo": {
+      "instanceId": 1,
+      "to": "5516999999999",
+      "text": "Body Message",
+      "title": "Title Message",
+      "subtitle": "Subtitle Message",
+      "footer": "Footer Message",
+      "cards": [
+        {
+          "image": {
+            "url": "https://example.jpg"
+          },
+          "title": "Title Cards",
+          "body": "Body Cards",
+          "footer": "Footer Cards",
+          "buttons": [
+            {
+              "name": "quick_reply",
+              "buttonParamsJson": "{\"display_text\": \"Display Button\", \"id\": \"ID\"}"
+            },
+            {
+              "name": "cta_url",
+              "buttonParamsJson": "{\"display_text\": \"Display Button\", \"url\": \"https://www.example.com\"}"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "interactiveButtons": {
+    "url": "POST /message/interactive-buttons",
+    "exemplo": {
+      "instanceId": 1,
+      "to": "5516999999999",
+      "text": "This is an Interactive message!",
+      "title": "Hiii",
+      "subtitle": "There is a subtitle",
+      "footer": "Hello World!",
+      "interactiveButtons": [
+        {
+          "name": "quick_reply",
+          "buttonParamsJson": "{\"display_text\": \"Click Me!\", \"id\": \"your_id\"}"
+        },
+        {
+          "name": "cta_url",
+          "buttonParamsJson": "{\"display_text\": \"Follow Me\", \"url\": \"https://whatsapp.com/channel/0029Vag9VSI2ZjCocqa2lB1y\", \"merchant_url\": \"https://whatsapp.com/channel/0029Vag9VSI2ZjCocqa2lB1y\"}"
+        },
+        {
+          "name": "cta_copy",
+          "buttonParamsJson": "{\"display_text\": \"Click Me!\", \"copy_code\": \"https://whatsapp.com/channel/0029Vag9VSI2ZjCocqa2lB1y\"}"
+        },
+        {
+          "name": "cta_call",
+          "buttonParamsJson": "{\"display_text\": \"Call Me!\", \"phone_number\": \"628xxx\"}"
+        }
+      ]
+    }
+  },
+  "paymentButton": {
+    "url": "POST /message/payment-button",
+    "exemplo": {
+      "instanceId": 1,
+      "to": "5516999999999",
+      "text": "",
+      "currency": "BRL",
+      "payment_configuration": "",
+      "payment_type": "",
+      "total_amount": {
+        "value": "999999999",
+        "offset": "100"
+      },
+      "reference_id": "45XXXXX",
+      "type": "physical-goods",
+      "payment_method": "confirm",
+      "payment_status": "captured",
+      "payment_timestamp": 1704067200,
+      "order": {
+        "status": "completed",
+        "description": "Pedido especial da Itsukichann Store",
+        "subtotal": {
+          "value": "0",
+          "offset": "100"
+        },
+        "order_type": "PAYMENT_REQUEST",
+        "items": [
+          {
+            "retailer_id": "itsukichann_store",
+            "name": "Itsukichann Kawaii >\\<",
+            "amount": {
+              "value": "999999999",
+              "offset": "100"
+            },
+            "quantity": "1"
+          }
+        ]
+      },
+      "additional_note": "Itsukichann Kawaii >\\<",
+      "native_payment_methods": [],
+      "share_payment_status": false
+    }
+  },
+  "rejectCall": {
+    "url": "POST /message/reject-call",
+    "exemplo": {
+      "instanceId": 1,
+      "callId": "3EB0C767D26A2DABBF8C9A8C",
+      "callFrom": "5516999999999@s.whatsapp.net"
+    }
+  }
+} 

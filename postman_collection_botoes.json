@@ -1,0 +1,219 @@
+{
+  "info": {
+    "name": "Botões Baileys API - Completa",
+    "description": "Coleção completa com todos os tipos de botões implementados na API Baileys Standalone",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "version": "2.0.0"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000",
+      "type": "string"
+    },
+    {
+      "key": "instanceId",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "defaultTo",
+      "value": "5516999999999",
+      "type": "string"
+    },
+    {
+      "key": "authToken",
+      "value": "SEU_TOKEN_AQUI",
+      "type": "string"
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{authToken}}",
+        "type": "string"
+      }
+    ]
+  },
+  "item": [
+    {
+      "name": "1. Template Buttons",
+      "item": [
+        {
+          "name": "Template Buttons - Exemplo do Usuário",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"instanceId\": {{instanceId}},\n  \"to\": \"{{defaultTo}}\",\n  \"text\": \"Bem-vindo à Itsukichann Store! Como podemos ajudá-lo hoje?\",\n  \"footer\": \"Escolha uma das opções abaixo\",\n  \"templateButtons\": [\n    {\n      \"index\": 1,\n      \"urlButton\": {\n        \"displayText\": \"Ver Catálogo\",\n        \"url\": \"https://itsukichann.dev/catalogo\"\n      }\n    },\n    {\n      \"index\": 2,\n      \"callButton\": {\n        \"displayText\": \"Ligar Agora\",\n        \"phoneNumber\": \"5516992578488\"\n      }\n    },\n    {\n      \"index\": 3,\n      \"quickReplyButton\": {\n        \"displayText\": \"Falar com Atendente\",\n        \"id\": \"atendimento_humano\"\n      }\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/message/template-buttons",
+              "host": ["{{baseUrl}}"],
+              "path": ["message", "template-buttons"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Botões Simples",
+      "item": [
+        {
+          "name": "Botões Simples - Exemplo do Usuário",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"instanceId\": {{instanceId}},\n  \"to\": \"{{defaultTo}}\",\n  \"text\": \"This is a button message!\",\n  \"caption\": \"caption\",\n  \"footer\": \"Hello World!\",\n  \"buttons\": [\n    {\n      \"buttonId\": \"Id1\",\n      \"buttonText\": {\n        \"displayText\": \"Button 1\"\n      }\n    },\n    {\n      \"buttonId\": \"Id2\",\n      \"buttonText\": {\n        \"displayText\": \"Button 2\"\n      }\n    },\n    {\n      \"buttonId\": \"Id3\",\n      \"buttonText\": {\n        \"displayText\": \"Button 3\"\n      }\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/message/buttons-message",
+              "host": ["{{baseUrl}}"],
+              "path": ["message", "buttons-message"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Lista de Botões",
+      "item": [
+        {
+          "name": "Lista de Botões - Exemplo do Usuário",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"instanceId\": {{instanceId}},\n  \"to\": \"{{defaultTo}}\",\n  \"text\": \"This is a list!\",\n  \"footer\": \"Hello World!\",\n  \"title\": \"Amazing boldfaced list title\",\n  \"buttonText\": \"Required, text on the button to view the list\",\n  \"sections\": [\n    {\n      \"title\": \"Section 1\",\n      \"rows\": [\n        {\n          \"title\": \"Option 1\",\n          \"rowId\": \"option1\"\n        },\n        {\n          \"title\": \"Option 2\",\n          \"rowId\": \"option2\",\n          \"description\": \"This is a description\"\n        }\n      ]\n    },\n    {\n      \"title\": \"Section 2\",\n      \"rows\": [\n        {\n          \"title\": \"Option 3\",\n          \"rowId\": \"option3\"\n        },\n        {\n          \"title\": \"Option 4\",\n          \"rowId\": \"option4\",\n          \"description\": \"This is a description V2\"\n        }\n      ]\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/message/button-list",
+              "host": ["{{baseUrl}}"],
+              "path": ["message", "button-list"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Lista de Produtos",
+      "item": [
+        {
+          "name": "Lista de Produtos - Exemplo do Usuário",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"instanceId\": {{instanceId}},\n  \"to\": \"{{defaultTo}}\",\n  \"text\": \"This is a list!\",\n  \"footer\": \"Hello World!\",\n  \"title\": \"Amazing boldfaced list title\",\n  \"buttonText\": \"Required, text on the button to view the list\",\n  \"productList\": [\n    {\n      \"title\": \"This is a title\",\n      \"products\": [\n        {\n          \"productId\": \"1234\"\n        },\n        {\n          \"productId\": \"5678\"\n        }\n      ]\n    }\n  ],\n  \"businessOwnerJid\": \"628xxx@s.whatsapp.net\",\n  \"thumbnail\": \"https://picsum.photos/400/300\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/message/product-list",
+              "host": ["{{baseUrl}}"],
+              "path": ["message", "product-list"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Cartões",
+      "item": [
+        {
+          "name": "Cartões - Exemplo do Usuário",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"instanceId\": {{instanceId}},\n  \"to\": \"{{defaultTo}}\",\n  \"text\": \"Body Message\",\n  \"title\": \"Title Message\",\n  \"subtitle\": \"Subtitle Message\",\n  \"footer\": \"Footer Message\",\n  \"cards\": [\n    {\n      \"image\": {\n        \"url\": \"https://picsum.photos/600/400\"\n      },\n      \"title\": \"Title Cards\",\n      \"body\": \"Body Cards\",\n      \"footer\": \"Footer Cards\",\n      \"buttons\": [\n        {\n          \"name\": \"quick_reply\",\n          \"buttonParamsJson\": \"{\\\"display_text\\\": \\\"Display Button\\\", \\\"id\\\": \\\"ID\\\"}\"\n        },\n        {\n          \"name\": \"cta_url\",\n          \"buttonParamsJson\": \"{\\\"display_text\\\": \\\"Display Button\\\", \\\"url\\\": \\\"https://www.example.com\\\"}\"\n        }\n      ]\n    },\n    {\n      \"image\": {\n        \"url\": \"https://picsum.photos/600/401\"\n      },\n      \"title\": \"Title Cards 2\",\n      \"body\": \"Body Cards 2\",\n      \"footer\": \"Footer Cards 2\",\n      \"buttons\": [\n        {\n          \"name\": \"quick_reply\",\n          \"buttonParamsJson\": \"{\\\"display_text\\\": \\\"Display Button\\\", \\\"id\\\": \\\"ID2\\\"}\"\n        },\n        {\n          \"name\": \"cta_url\",\n          \"buttonParamsJson\": \"{\\\"display_text\\\": \\\"Display Button\\\", \\\"url\\\": \\\"https://www.example.com\\\"}\"\n        }\n      ]\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/message/cards-buttons",
+              "host": ["{{baseUrl}}"],
+              "path": ["message", "cards-buttons"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "6. Botões Interativos",
+      "item": [
+        {
+          "name": "Interactive Buttons - Simples",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"instanceId\": {{instanceId}},\n  \"to\": \"{{defaultTo}}\",\n  \"text\": \"This is an Interactive message!\",\n  \"title\": \"Hiii\",\n  \"subtitle\": \"There is a subtitle\",\n  \"footer\": \"Hello World!\",\n  \"interactiveButtons\": [\n    {\n      \"name\": \"quick_reply\",\n      \"buttonParamsJson\": \"{\\\"display_text\\\": \\\"Click Me!\\\", \\\"id\\\": \\\"your_id\\\"}\"\n    },\n    {\n      \"name\": \"cta_url\",\n      \"buttonParamsJson\": \"{\\\"display_text\\\": \\\"Follow Me\\\", \\\"url\\\": \\\"https://whatsapp.com/channel/0029Vag9VSI2ZjCocqa2lB1y\\\", \\\"merchant_url\\\": \\\"https://whatsapp.com/channel/0029Vag9VSI2ZjCocqa2lB1y\\\"}\"\n    },\n    {\n      \"name\": \"cta_copy\",\n      \"buttonParamsJson\": \"{\\\"display_text\\\": \\\"Click Me!\\\", \\\"copy_code\\\": \\\"https://whatsapp.com/channel/0029Vag9VSI2ZjCocqa2lB1y\\\"}\"\n    },\n    {\n      \"name\": \"cta_call\",\n      \"buttonParamsJson\": \"{\\\"display_text\\\": \\\"Call Me!\\\", \\\"phone_number\\\": \\\"628xxx\\\"}\"\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/message/interactive-buttons",
+              "host": ["{{baseUrl}}"],
+              "path": ["message", "interactive-buttons"]
+            }
+          }
+        },
+        {
+          "name": "Interactive Buttons - Com Imagem",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"instanceId\": {{instanceId}},\n  \"to\": \"{{defaultTo}}\",\n  \"image\": {\n    \"url\": \"https://picsum.photos/800/600\"\n  },\n  \"caption\": \"Body\",\n  \"title\": \"Title\",\n  \"subtitle\": \"Subtitle\",\n  \"footer\": \"Footer\",\n  \"interactiveButtons\": [\n    {\n      \"name\": \"quick_reply\",\n      \"buttonParamsJson\": \"{\\\"display_text\\\": \\\"DisplayText\\\", \\\"id\\\": \\\"ID1\\\"}\"\n    }\n  ],\n  \"hasMediaAttachment\": false\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/message/interactive-buttons",
+              "host": ["{{baseUrl}}"],
+              "path": ["message", "interactive-buttons"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+} 
